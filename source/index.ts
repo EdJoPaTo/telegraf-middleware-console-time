@@ -21,7 +21,10 @@ type MinimalIdentifierContext = MinimalContext & {
 	readonly inlineQuery?: undefined | { readonly query?: string };
 };
 
-type MiddlewareFunction<Context> = (ctx: Context, next: () => Promise<void>) => Promise<void>;
+type MiddlewareFunction<Context> = (
+	ctx: Context,
+	next: undefined | (() => Promise<void>),
+) => Promise<void>;
 
 export function generateUpdateMiddleware(
 	label = "",
