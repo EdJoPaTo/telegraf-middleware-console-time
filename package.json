@@ -1,6 +1,6 @@
 {
 	"name": "telegraf-middleware-console-time",
-	"version": "3.0.0",
+	"version": "3.0.1",
 	"description": "Debug your Telegram middlewares",
 	"keywords": [
 		"analysis",
