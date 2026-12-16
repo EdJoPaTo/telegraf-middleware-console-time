@@ -63,7 +63,7 @@ export function contextIdentifier(
 		label,
 		...contextIdentifierContentPart(ctx, maxContentLength),
 	];
-	const identifierParts = identifierPartsRaw.filter(Boolean) as string[];
+	const identifierParts = identifierPartsRaw.filter((o) => typeof o === "string").filter(Boolean);
 	const identifier = identifierParts.join(" ");
 	return identifier;
 }
