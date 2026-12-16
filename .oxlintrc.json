@@ -18,7 +18,6 @@
 		"func-style": ["error", "declaration"],
 		"import/no-duplicates": ["error", { "preferInline": true }],
 		"no-warning-comments": "warn",
-		"require-unicode-regexp": "allow",
 		"typescript/array-type": ["error", { "default": "array-simple" }],
 		"typescript/explicit-module-boundary-types": "error",
 		"typescript/no-import-type-side-effects": "error",

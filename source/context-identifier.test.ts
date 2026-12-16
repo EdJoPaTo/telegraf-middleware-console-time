@@ -9,6 +9,6 @@ await test("content shortening works", () => {
 		undefined,
 		5,
 	);
-	const dateRemoved = identifier.replaceAll(/^[-.:\dT]+Z/g, "date");
+	const dateRemoved = identifier.replaceAll(/^[-.:\dT]+Z/gu, "date");
 	strictEqual(dateRemoved, "date 3 9 blabl…");
 });
