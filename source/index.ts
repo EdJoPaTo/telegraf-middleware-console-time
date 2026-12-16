@@ -8,34 +8,23 @@ type MinimalContext = {
 };
 
 type MinimalIdentifierContext = MinimalContext & {
-	// eslint-disable-next-line @typescript-eslint/no-restricted-types
-	readonly chat?: undefined | object | {
-		readonly title?: string;
-	};
-	readonly from?: undefined | {
-		readonly first_name?: string;
-	};
-	// eslint-disable-next-line @typescript-eslint/no-restricted-types
-	readonly callbackQuery?: undefined | object | {
-		readonly data?: string;
-	};
-	// eslint-disable-next-line @typescript-eslint/no-restricted-types
-	readonly message?: undefined | object | {
-		readonly text?: string;
-		readonly caption?: string;
-	};
-	readonly inlineQuery?: undefined | {
-		readonly query?: string;
-	};
+	readonly chat?: undefined | object | { readonly title?: string };
+	readonly from?: undefined | { readonly first_name?: string };
+	readonly callbackQuery?: undefined | object | { readonly data?: string };
+	readonly message?:
+		| undefined
+		| object
+		| {
+				readonly text?: string;
+				readonly caption?: string;
+		  };
+	readonly inlineQuery?: undefined | { readonly query?: string };
 };
 
-type MiddlewareFunction<Context> = (
-	ctx: Context,
-	next: () => Promise<void>,
-) => Promise<void>;
+type MiddlewareFunction<Context> = (ctx: Context, next: () => Promise<void>) => Promise<void>;
 
 export function generateUpdateMiddleware(
-	label = '',
+	label = "",
 	maxContentLength = DEFAULT_MAX_CONTENT_LENGTH,
 ): MiddlewareFunction<MinimalIdentifierContext> {
 	return async (ctx, next) => {
@@ -54,39 +43,39 @@ export function generateUpdateMiddleware(
 
 export function contextIdentifier(
 	ctx: MinimalIdentifierContext,
-	label = '',
+	label = "",
 	maxContentLength = DEFAULT_MAX_CONTENT_LENGTH,
 ): string {
 	const updateId = ctx.update.update_id.toString(36);
 	const updateType = Object.keys(ctx.update)
-		.filter(o => o !== 'update_id')
-		.join('|');
+		.filter((o) => o !== "update_id")
+		.join("|");
 
 	const identifierPartsRaw: Array<string | undefined | false> = [
 		new Date().toISOString(),
 		updateId,
 		updateType,
-		ctx.chat && 'title' in ctx.chat && ctx.chat.title,
+		ctx.chat && "title" in ctx.chat && ctx.chat.title,
 		ctx.from?.first_name,
 		label,
 		...contextIdentifierContentPart(ctx, maxContentLength),
 	];
 	const identifierParts = identifierPartsRaw.filter(Boolean) as string[];
-	const identifier = identifierParts.join(' ');
+	const identifier = identifierParts.join(" ");
 	return identifier;
 }
 
 function contentFromContext(ctx: MinimalIdentifierContext): string | undefined {
-	if (ctx.callbackQuery && 'data' in ctx.callbackQuery) {
+	if (ctx.callbackQuery && "data" in ctx.callbackQuery) {
 		return ctx.callbackQuery.data;
 	}
 
 	if (ctx.message) {
-		if ('text' in ctx.message) {
+		if ("text" in ctx.message) {
 			return ctx.message.text;
 		}
 
-		if ('caption' in ctx.message) {
+		if ("caption" in ctx.message) {
 			return ctx.message.caption;
 		}
 
@@ -107,14 +96,14 @@ function contextIdentifierContentPart(
 
 	const lengthString = String(content.length);
 
-	const withoutNewlines = content.replaceAll('\n', String.raw`\n`);
-	const suffix = withoutNewlines.length > maxContentLength ? '…' : '';
+	const withoutNewlines = content.replaceAll("\n", String.raw`\n`);
+	const suffix = withoutNewlines.length > maxContentLength ? "…" : "";
 	const contentString = withoutNewlines.slice(0, maxContentLength) + suffix;
 
 	return [lengthString, contentString];
 }
 
-export function generateBeforeMiddleware(label = ''): MiddlewareFunction<MinimalContext> {
+export function generateBeforeMiddleware(label = ""): MiddlewareFunction<MinimalContext> {
 	return async (ctx, next) => {
 		const updateId = ctx.update.update_id.toString(36);
 		console.time(`${updateId} ${label} total`);
@@ -130,7 +119,7 @@ export function generateBeforeMiddleware(label = ''): MiddlewareFunction<Minimal
 	};
 }
 
-export function generateAfterMiddleware(label = ''): MiddlewareFunction<MinimalContext> {
+export function generateAfterMiddleware(label = ""): MiddlewareFunction<MinimalContext> {
 	return async (ctx, next) => {
 		const updateId = ctx.update.update_id.toString(36);
 		console.timeEnd(`${updateId} ${label} before`);

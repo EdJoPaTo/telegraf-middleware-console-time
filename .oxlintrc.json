@@ -1,0 +1,45 @@
+{
+	"$schema": "./node_modules/oxlint/configuration_schema.json",
+	"plugins": ["import", "jsdoc", "node", "oxc", "promise", "typescript", "unicorn"],
+	"categories": {
+		"correctness": "error",
+		"suspicious": "error",
+		"pedantic": "error",
+		"perf": "error"
+	},
+	"env": {
+		"builtin": true
+	},
+	"options": {
+		"reportUnusedDisableDirectives": "error",
+		"typeAware": true
+	},
+	"rules": {
+		"func-style": ["error", "declaration"],
+		"import/no-duplicates": ["error", { "preferInline": true }],
+		"no-warning-comments": "warn",
+		"require-unicode-regexp": "allow",
+		"typescript/array-type": ["error", { "default": "array-simple" }],
+		"typescript/explicit-module-boundary-types": "error",
+		"typescript/no-import-type-side-effects": "error",
+		"typescript/no-non-null-assertion": "error",
+		"typescript/no-unsafe-type-assertion": "allow",
+		"typescript/prefer-nullish-coalescing": ["error", { "ignorePrimitives": { "string": true } }],
+		"typescript/prefer-readonly-parameter-types": ["error", { "ignoreInferredTypes": true }],
+		"typescript/strict-boolean-expressions": [
+			"allow",
+			{
+				"allowNullableBoolean": true,
+				"allowNullableString": true,
+				"allowString": true
+			}
+		],
+		"unicorn/prefer-node-protocol": "error"
+	},
+	"overrides": [
+		{
+			"files": ["**/*.test.*", "**/test.*"],
+			"rules": { "typescript/prefer-readonly-parameter-types": "allow" }
+		}
+	]
+}
